@@ -6,6 +6,12 @@
     <Nullable>enable</Nullable>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- The program is AVABardsTale (AVABardsTale.exe on Windows): the release's name, the macOS bundle's executable
+         and the window's X11 class, which install-desktop's StartupWMClass matches. -->
+    <AssemblyName>AVABardsTale</AssemblyName>
+    <RootNamespace>BardsTale.Desktop</RootNamespace>
+    <!-- The .exe's icon on Windows (Explorer, shortcuts, the taskbar). BardsTale.UI/Assets/make-icons.sh makes it from AppIcon.svg. -->
+    <ApplicationIcon>..\BardsTale.UI\Assets\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <!-- Thin desktop head (Windows / macOS / Linux): just the entry point.
@@ -13,6 +19,11 @@
 
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The 512 px icon, which install-desktop writes out for Linux app launchers. -->
+    <EmbeddedResource Include="..\BardsTale.UI\Assets\AppIcon.png" LogicalName="AppIcon.png" Link="Assets\AppIcon.png" />
   </ItemGroup>
 
   <ItemGroup>

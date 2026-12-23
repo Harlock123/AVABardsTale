@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AVABardsTale's icon: a bard's lute laid across a dungeon's stone archway, with a note rising from it, on a
+       deep violet tile. The source of AppIcon.ico, AppIcon.png and AppIcon.icns: run make-icons.sh after changing
+       it. AppIcon-small.svg is the same picture with fewer, heavier shapes, for 24 px and under. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1a46"/>
+      <stop offset="1" stop-color="#100a1e"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffcf6a"/>
+      <stop offset="1" stop-color="#b8701e"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <!-- the archway: stones round a dark doorway -->
+  <path d="M52 228 V120 A76 76 0 0 1 204 120 V228" fill="none" stroke="#6a6488" stroke-width="22"/>
+  <path d="M52 228 V120 A76 76 0 0 1 204 120 V228" fill="none" stroke="#2a1a46" stroke-width="3"
+        stroke-dasharray="20 6"/>
+  <path d="M74 228 V122 A54 54 0 0 1 182 122 V228 Z" fill="#07050e"/>
+  <!-- the lute: a round body, a sound hole, the neck and the pegbox, tilted -->
+  <g transform="translate(118 168) rotate(-40)">
+    <rect x="-7" y="-122" width="14" height="84" rx="3" fill="#8a4a16" stroke="#100a1e" stroke-width="3"/>
+    <rect x="-11" y="-140" width="22" height="24" rx="4" fill="#6a3410" stroke="#100a1e" stroke-width="3"/>
+    <ellipse cx="0" cy="0" rx="40" ry="48" fill="url(#body)" stroke="#100a1e" stroke-width="4"/>
+    <circle cx="0" cy="-8" r="11" fill="#3a1e08"/>
+    <rect x="-14" y="26" width="28" height="7" rx="2" fill="#6a3410"/>
+    <path d="M-3 -116 V28 M3 -116 V28" stroke="#fff4d8" stroke-width="1.6"/>
+  </g>
+  <!-- a note rising from it -->
+  <g fill="#7ae0ff">
+    <ellipse cx="190" cy="92" rx="12" ry="9" transform="rotate(-20 190 92)"/>
+    <rect x="199" y="44" width="5" height="48"/>
+    <path d="M204 44 q16 6 14 24 q-4 -12 -14 -12 Z"/>
+  </g>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#8a7ac0" stroke-opacity="0.6" stroke-width="5"/>
+</svg>

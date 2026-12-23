@@ -9,6 +9,7 @@
         x:DataType="vm:MainWindowViewModel"
         Width="1240" Height="720" MinWidth="900" MinHeight="640"
         Background="#11131A"
+        Icon="/Assets/AppIcon.ico"
         Title="The Bard's Tale">
 
     <Design.DataContext>

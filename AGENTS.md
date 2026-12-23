@@ -63,6 +63,24 @@ scripts/screenshots.sh                                          # regenerate SCR
   keep that pattern when adding settings or save data.
 - **Tests run one at a time.** `TestParallelization.cs` turns off parallel runs because some view-model tests
   change the shared `AppSettings.Current`.
+- **The icon** is drawn in `src/BardsTale.UI/Assets/AppIcon.svg` (and `AppIcon-small.svg`, simpler shapes for 16 to
+  24 px). `Assets/make-icons.sh` renders them into `AppIcon.ico` (the window's `Icon`, from the UI library, and the
+  desktop head's `ApplicationIcon`), `AppIcon.png` and `AppIcon.icns`; commit what it writes. A new window needs
+  `Icon="/Assets/AppIcon.ico"`. The desktop head's assembly is `AVABardsTale` (so the program, the macOS bundle's executable
+  and the X11 window class all carry that name). On macOS the build (`build.yml`, on a `macos-15` runner; the rest on
+  Linux) puts the program in `AVABardsTale.app` with `AppIcon.icns` and `packaging/macos/Info.plist`, then
+  `codesign --force --sign -` seals the whole bundle ad hoc and `codesign --verify --deep --strict` checks it; the
+  arm64 build must start there (`--version`). There's no developer ID or notarization, so users click **Open Anyway**
+  in System Settings › Privacy & Security, with `xattr -dr com.apple.quarantine AVABardsTale.app` as the fallback (README,
+  `packaging/release-install.md`). On Linux, `install-desktop` (`BardsTale.Desktop/Desktop/DesktopEntry.cs`, run by
+  `Program` before any window) writes `~/.local/share/applications/avabardstale.desktop` and the PNG; its
+  `StartupWMClass` is the assembly name `AVABardsTale`. The icon is original art: never the original game's logo, lettering
+  or characters. The Android, iOS and Browser heads don't carry it yet.
+- **One self-extracting file.** CI publishes with `IncludeNativeLibrariesForSelfExtract` and
+  `IncludeAllContentForSelfExtract` and checks with `tools/check_single_file.py` that Avalonia's native libraries are
+  packed inside and nothing sits beside the program.
+- **The version** is `<Version>` in `Directory.Build.props`; `--version` (or `-v`) prints `AVABardsTale <version>`, CI checks
+  it, and the macOS build writes it into `Info.plist`.
 
 ## Making a change
 
@@ -73,8 +91,10 @@ scripts/screenshots.sh                                          # regenerate SCR
 
 ## CI and releases
 
-`.github/workflows/build.yml` builds the desktop head and runs the tests on every push and pull request, on .NET
-9. It then publishes self-contained single-file builds for win-x64/x86/arm64, linux-x64/arm64/arm and
-osx-x64/arm64, renamed `AVABardsTale`, and keeps them as workflow artifacts. Pushes to `main` replace the assets of
+`.github/workflows/build.yml` builds the desktop head and runs the tests on every push and pull request (the .NET 10.0.401
+SDK building the net9.0 projects, with the .NET 9 runtime for the tests). It then publishes self-contained
+single-file builds of `AVABardsTale` for win-x64/x86/arm64, linux-x64/arm64/arm and osx-x64/arm64 (the macOS ones
+on a `macos-15` runner, as a sealed `.app`), checks each is one file and that it starts (`--version`), and keeps
+them as workflow artifacts for a day. A tagged release's notes start with `packaging/release-install.md`. Pushes to `main` replace the assets of
 the `latest` pre-release, and a `v*` tag makes a proper release. The Android, iOS and Browser heads are not built
 in CI.

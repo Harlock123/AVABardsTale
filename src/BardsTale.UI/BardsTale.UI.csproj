@@ -11,7 +11,8 @@
        backend package here — each head adds its own (Avalonia.Desktop, Avalonia.Browser). -->
 
   <ItemGroup>
-    <AvaloniaResource Include="Assets\**" />
+    <!-- The window's icon comes from AppIcon.ico; the icon's sources, its script, the macOS .icns and the PNG stay out. -->
+    <AvaloniaResource Include="Assets\**" Exclude="Assets\*.svg;Assets\*.sh;Assets\*.icns;Assets\AppIcon.png" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,6 +1,6 @@
 # The Bard's Tale — Avalonia Remake
 
-[![CI](https://github.com/Harlock123/AVABardsTale/actions/workflows/ci.yml/badge.svg)](https://github.com/Harlock123/AVABardsTale/actions/workflows/ci.yml)
+[![CI](https://github.com/Harlock123/AVABardsTale/actions/workflows/build.yml/badge.svg)](https://github.com/Harlock123/AVABardsTale/actions/workflows/build.yml)
 
 A cross-platform .NET 9 re-implementation of the classic 1985 dungeon crawler
 *The Bard's Tale*, built with [Avalonia](https://avaloniaui.net/) and a clean
@@ -61,12 +61,23 @@ every push to `main`. Each download is one self-contained executable: no .NET in
 needed.
 
 ```bash
-tar -xzf AVABardsTale-linux-arm64.tar.gz      # or linux-x64, linux-arm, osx-arm64, osx-x64
+tar -xzf AVABardsTale-linux-arm64.tar.gz      # or linux-x64, linux-arm
 ./AVABardsTale
 ```
 
-On Windows, unzip `AVABardsTale-win-x64.zip` (or `-win-arm64`) and run `AVABardsTale.exe`. On macOS, if
-Gatekeeper refuses to open it, run `xattr -d com.apple.quarantine AVABardsTale` once.
+- **Windows**: unzip `AVABardsTale-win-x64.zip` (or `-win-arm64`, `-win-x86`) and run `AVABardsTale.exe`.
+- **macOS**: untar `AVABardsTale-osx-arm64.tar.gz` (Apple silicon) or `-osx-x64` (Intel) and open `AVABardsTale.app`. It isn't
+  signed with an Apple developer ID, so the first time macOS won't open it: choose **Done**, then open
+  **System Settings › Privacy & Security**, scroll down to the note about AVABardsTale and click **Open Anyway**. If macOS
+  says instead that the app "is damaged and can't be opened", clear the download mark once in Terminal, in the
+  folder the app is in, then open it:
+  ```bash
+  xattr -dr com.apple.quarantine AVABardsTale.app
+  ```
+- **Linux**: untar and run `./AVABardsTale`. To put it in the app launcher with its icon, run
+  `./AVABardsTale install-desktop` once (`uninstall-desktop` takes it out; after moving the game, install again).
+
+`AVABardsTale --version` prints the version and exits.
 
 ### Linux: sound and gamepads
 
@@ -180,7 +191,7 @@ dotnet publish src/BardsTale.Desktop -c Release -r win-x64 --self-contained -p:P
 `scripts/publish.sh` writes a self-contained **single executable** per runtime to
 `dist/<rid>/` — each bundles the .NET runtime and Avalonia's native libraries, so it runs
 with no .NET install — and a matching **zip** at `dist/<rid>_BardsTale.desktop.zip`
-(the executable keeps its name inside, with its execute bit preserved). .NET cross-publishes
+(the executable, `AVABardsTale`, keeps its name inside, with its execute bit preserved). .NET cross-publishes
 from any host, so all six come off one machine. The `dist/` folder is git-ignored (the binaries
 are ~90–110&nbsp;MB each, the zips ~40&nbsp;MB). The iOS and Android heads aren't covered here —
 they build through their own SDK workloads (see below).
